@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+html, body { background: #F6F6F9; color: #0F141A; }
+body { font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+@layer components {
+  .card { @apply bg-white border border-line rounded-card; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-action px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-action-hover disabled:cursor-not-allowed disabled:bg-[#9DB8DA] focus:outline-none focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium text-ink transition-colors hover:border-action hover:text-action disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-action; }
+  .badge { @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold; }
+  .badge-pass { @apply bg-pass-bg text-pass-fg; }
+  .badge-fail { @apply bg-fail-bg text-fail-fg; }
+  .badge-warn { @apply bg-warn-bg text-warn-fg; }
+  .badge-info { @apply bg-slate-tint text-ink-2; }
+  .label { @apply text-[11px] font-semibold uppercase tracking-wider text-ink-2; }
+}
+
+@keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+@keyframes shimmer { 0% { background-position: -400px 0 } 100% { background-position: 400px 0 } }
+.shimmer { background: linear-gradient(90deg, #F1F5F9 0, #E2E8F0 50%, #F1F5F9 100%); background-size: 800px 100%; animation: shimmer 1.2s linear infinite; }

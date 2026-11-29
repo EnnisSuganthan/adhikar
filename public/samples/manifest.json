@@ -1,0 +1,109 @@
+{
+  "generated_by": "scripts/generate_samples.py",
+  "bundles": [
+    {
+      "id": "bundle_1_fail",
+      "label": "Failing Dossier A",
+      "description": "Karthik Raj \u00b7 PM-USP CSSS \u00b7 name drift + minor/unseeded account",
+      "scheme_id": "PM_USP_CSSS",
+      "expected_score": 38,
+      "files": {
+        "aadhaar": "samples/bundle_1_fail/aadhaar.jpg",
+        "marksheet_10th": "samples/bundle_1_fail/marksheet_10th.jpg",
+        "income_caste_cert": "samples/bundle_1_fail/income_caste_cert.jpg",
+        "bank_passbook": "samples/bundle_1_fail/bank_passbook.jpg"
+      },
+      "bytes": {
+        "aadhaar": 152717,
+        "marksheet_10th": 189192,
+        "income_caste_cert": 191244,
+        "bank_passbook": 173621
+      },
+      "aadhaar_redaction": {
+        "x": 0.2702,
+        "y": 0.7585,
+        "w": 0.2945,
+        "h": 0.0968
+      },
+      "student": "KARTHIK RAJ"
+    },
+    {
+      "id": "bundle_2_warn",
+      "label": "Caution Dossier B",
+      "description": "Meena Kumari \u00b7 Post-Matric \u00b7 FY 2025-26 cert + 340 KB passbook",
+      "scheme_id": "POST_MATRIC_SC_ST_OBC",
+      "expected_score": 54,
+      "files": {
+        "aadhaar": "samples/bundle_2_warn/aadhaar.jpg",
+        "marksheet_10th": "samples/bundle_2_warn/marksheet_10th.jpg",
+        "income_caste_cert": "samples/bundle_2_warn/income_caste_cert.jpg",
+        "bank_passbook": "samples/bundle_2_warn/bank_passbook.jpg"
+      },
+      "bytes": {
+        "aadhaar": 151393,
+        "marksheet_10th": 189271,
+        "income_caste_cert": 189144,
+        "bank_passbook": 353191
+      },
+      "aadhaar_redaction": {
+        "x": 0.2702,
+        "y": 0.7585,
+        "w": 0.2945,
+        "h": 0.0968
+      },
+      "student": "MEENA KUMARI"
+    },
+    {
+      "id": "bundle_3_pass",
+      "label": "Verified Clean Dossier C",
+      "description": "Anjali Verma \u00b7 AICTE Pragati \u00b7 all 6 rules pass",
+      "scheme_id": "AICTE_PRAGATI_SAKSHAM",
+      "expected_score": 98,
+      "files": {
+        "aadhaar": "samples/bundle_3_pass/aadhaar.jpg",
+        "marksheet_10th": "samples/bundle_3_pass/marksheet_10th.jpg",
+        "income_caste_cert": "samples/bundle_3_pass/income_caste_cert.jpg",
+        "bank_passbook": "samples/bundle_3_pass/bank_passbook.jpg"
+      },
+      "bytes": {
+        "aadhaar": 147952,
+        "marksheet_10th": 189485,
+        "income_caste_cert": 186260,
+        "bank_passbook": 169029
+      },
+      "aadhaar_redaction": {
+        "x": 0.2702,
+        "y": 0.7585,
+        "w": 0.2945,
+        "h": 0.0968
+      },
+      "student": "ANJALI VERMA"
+    },
+    {
+      "id": "bundle_4_turning18",
+      "label": "Turning-18 Dossier D",
+      "description": "Fathima Beevi \u00b7 PM-USP CSSS \u00b7 just turned 18 + dormant account",
+      "scheme_id": "PM_USP_CSSS",
+      "expected_score": 68,
+      "files": {
+        "aadhaar": "samples/bundle_4_turning18/aadhaar.jpg",
+        "marksheet_10th": "samples/bundle_4_turning18/marksheet_10th.jpg",
+        "income_caste_cert": "samples/bundle_4_turning18/income_caste_cert.jpg",
+        "bank_passbook": "samples/bundle_4_turning18/bank_passbook.jpg"
+      },
+      "bytes": {
+        "aadhaar": 146517,
+        "marksheet_10th": 188899,
+        "income_caste_cert": 188464,
+        "bank_passbook": 173741
+      },
+      "aadhaar_redaction": {
+        "x": 0.2702,
+        "y": 0.7585,
+        "w": 0.2945,
+        "h": 0.0968
+      },
+      "student": "FATHIMA BEEVI"
+    }
+  ]
+}
