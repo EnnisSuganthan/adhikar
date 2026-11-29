@@ -1,1 +1,0 @@
-{"root":["./src/App.tsx","./src/main.tsx","./src/components/Batch.tsx","./src/components/Header.tsx","./src/components/InputVault.tsx","./src/components/Output.tsx","./src/components/ui.tsx","./src/lib/api.ts","./src/lib/diff.ts","./src/lib/imagePipeline.ts","./src/lib/presets.ts","./src/lib/types.ts"],"version":"5.6.3"}

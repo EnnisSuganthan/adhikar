@@ -11,3 +11,4 @@ pramaan-api.json
 # local E2E artefacts
 /*.png
 /*.pdf
+*.tsbuildinfo
