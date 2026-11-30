@@ -6,7 +6,7 @@ frontend:
         - npm ci
     build:
       commands:
-        # VITE_API_BASE_URL is set in Amplify Console → Hosting → Environment variables
+        # VITE_API_URL is set in Amplify Console → Hosting → Environment variables
         - npm run build
   artifacts:
     baseDirectory: dist

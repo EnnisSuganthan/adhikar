@@ -39,14 +39,14 @@ Techfest IIT Bombay 2026-27 · Campus to Cloud (AWS) · Round 1 submission
 | Path | Purpose |
 |---|---|
 | `backend/lambda_function.py` | HTTP API v2 router, validation, timings, privacy guards |
-| `backend/extractor.py` | Bedrock Nova Lite Converse extraction (4 parallel calls), model-ID fallback (`apac.` profile → base ID), deterministic normalisers |
+| `backend/extractor.py` | Bedrock Nova Lite Converse extraction (4 parallel calls), model ID `amazon.nova-lite-v1:0` with APAC-profile fallback, deterministic normalisers |
 | `backend/rule_engine.py` | Name matcher (initial / spelling / reorder / truncation), the 6 rules, advisories, verdict |
 | `backend/remediation.py` | Affidavit and NPCI letter PDFs (fpdf2), checklist, PII-free voice script, Translate + Polly |
 | `backend/telemetry.py` | DynamoDB ruleset loader and zero-PII atomic counters |
 | `backend/schemes.py` | Built-in default ruleset `2026.11-r3` (seeded into DynamoDB) |
 | `backend/tests/` | 29 unit/integration tests + ground-truth fixtures |
 | `backend/local_server.py` | Local harness that calls the real `lambda_handler` |
-| `deploy_backend.py` | One-shot idempotent boto3 deployer + live Bedrock smoke test |
+| `deploy_backend.py` | One-shot idempotent boto3 deployer for AWS CloudShell + live Bedrock smoke test |
 | `template.yaml` | SAM alternative (same resources) |
 | `amplify.yml` | Amplify build spec + security headers |
 | `src/` | React app: input vault, Canvas PII masker, compiler output, INO batch triage |
@@ -118,22 +118,37 @@ These are estimates. Check the AWS pricing pages for ap-south-1 before relying o
 
 That works out to **under ₹0.10 per student audit**. The $200 credit covers the hackathon and Demo Day many times over. There are no idle costs: everything is serverless and on-demand, with no NAT, no VPC and no provisioned capacity.
 
-## 7. Deployment (2 steps)
+## 7. Deployment (2 steps, no local AWS keys)
 
-**Step 1: backend** (needs AWS credentials for `ap-south-1`)
+The backend is deployed from **AWS CloudShell**, which is already signed in to your AWS account. No access keys are stored on any laptop or in this repository.
+
+**Step 1: backend, in AWS CloudShell** (region selector set to **Asia Pacific (Mumbai) ap-south-1**)
+
+Get the code into CloudShell. Either clone it (for a private repo, use a GitHub personal access token as the password):
+```bash
+git clone -b claude/friendly-bohr-tfn4nl https://github.com/EnnisSuganthan/adhikar.git && cd adhikar
+```
+Or download the repo ZIP from GitHub, then use CloudShell *Actions → Upload file* and run:
+```bash
+unzip adhikar-*.zip && cd adhikar-*
+```
+Deploy and run the live smoke test:
+```bash
+python3 -m pip install --user pillow
+```
 ```bash
 python3 deploy_backend.py --smoke
 ```
-This creates or updates DynamoDB, IAM, Lambda and the HTTP API. It prints `VITE_API_BASE_URL=https://….execute-api.ap-south-1.amazonaws.com`, then runs dossiers A/B/C through live Bedrock and prints their scores.
+This creates or updates DynamoDB, the IAM role, Lambda and the HTTP API, and prints `VITE_API_URL=https://….execute-api.ap-south-1.amazonaws.com`. It then masks the sample Aadhaar cards exactly as the browser does, runs dossiers A/B/C through live Bedrock, and prints each score next to the expected 38/54/98. The script runs on CloudShell's Python 3.9, uses only boto3 (pre-installed there), and fetches the Lambda's Linux wheels with pip.
 
-**Step 2: frontend.** Push the repo to GitHub, then go to Amplify Console → *Create app* → GitHub → this branch (it auto-detects `amplify.yml`). Under Environment variables, add `VITE_API_BASE_URL` with the URL from step 1, then deploy. Any later `git push` redeploys.
+**Step 2: frontend, in the AWS Amplify Console.** Go to *Create app* → GitHub → `EnnisSuganthan/adhikar` → this branch; it auto-detects `amplify.yml`. Under Environment variables, add `VITE_API_URL` with the URL from step 1, then *Save and deploy*. Any later `git push` redeploys.
 
 You can also point a deployed frontend at any backend at runtime with `https://<amplify-url>/?api=<api-url>`.
 
 ## 8. Known limits
 
-- **Not yet deployed.** The build environment had no AWS credentials, so the live AWS deployment and the Bedrock smoke test still have to be run (step 1). The UI test above used the local harness in its *labelled* fixture mode.
-- **Nova Lite region.** In `ap-south-1`, Nova Lite is used through the **APAC cross-region inference profile** (`apac.amazon.nova-lite-v1:0`). The extractor falls back to `amazon.nova-lite-v1:0` automatically. Override with `BEDROCK_MODEL_ID`.
+- **Not yet deployed.** By design, the build environment has no AWS keys; deployment happens in CloudShell (step 1). The browser test above used the local harness in its *labelled* fixture mode. The first real Bedrock extraction is the CloudShell `--smoke` run.
+- **Nova Lite model ID.** The primary model is `amazon.nova-lite-v1:0`. If ap-south-1 rejects on-demand calls to the base ID, the extractor retries with the APAC cross-region inference profile `apac.amazon.nova-lite-v1:0` (the IAM policy allows both) and remembers whichever works. Override with the `BEDROCK_MODEL_ID` Lambda env var.
 - **No Tamil voice in Polly.** Tamil guidance is translated by Amazon Translate and spoken by the browser's `speechSynthesis` (ta-IN). Hindi uses Polly neural (Kajal).
 - **Mask placement for real cards.** Custom-upload Aadhaar masking uses the standard card-layout template plus a manual *Adjust mask* tool. Exact coordinates exist only for the synthetic samples.
 - **Real-document accuracy is unmeasured.** Extraction has been exercised on the synthetic samples; accuracy on real scans and photos has not been measured yet. Rules are scheme-level simplifications of public guidelines, so verify against the current NSP FAQs.

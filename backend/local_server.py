@@ -7,7 +7,7 @@ Local HTTP harness that invokes the real lambda_handler (API Gateway v2 event sh
     # Offline UI development (labelled LOCAL FIXTURE MODE in the UI; presets only):
     PRAMAAN_EXTRACTOR=fixture PRAMAAN_DISABLE_DDB=1 python3 backend/local_server.py
 
-Then: VITE_API_BASE_URL=http://localhost:8787 npm run dev
+Then: VITE_API_URL=http://localhost:8787 npm run dev
 """
 
 import json

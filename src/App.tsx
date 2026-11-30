@@ -104,7 +104,7 @@ export default function App() {
 
   const count = Object.values(docs).filter(Boolean).length;
   const canRun = !!docs.aadhaar && count >= 2 && apiConfigured && !Object.values(preparing).some(Boolean);
-  const runHint = !apiConfigured ? "Backend endpoint not configured — set VITE_API_BASE_URL (or ?api=…)"
+  const runHint = !apiConfigured ? "Backend endpoint not configured — set VITE_API_URL (or ?api=…)"
     : !docs.aadhaar ? "Aadhaar (root anchor) is required" : count < 4 ? `${count}/4 documents · missing ones are marked unverified, never passed` : "4/4 documents ready · ~1 MB masked payload";
 
   return (
@@ -113,7 +113,7 @@ export default function App() {
       <main className="mx-auto max-w-[1440px] px-4 py-4 lg:px-6">
         {!apiConfigured && (
           <div className="mb-4 rounded-card border border-warn-fg/30 bg-warn-bg px-4 py-3 text-sm text-warn-fg">
-            <b>Backend not connected.</b> Build with <code className="font-mono">VITE_API_BASE_URL=https://…execute-api.ap-south-1.amazonaws.com</code> or open this page with <code className="font-mono">?api=&lt;url&gt;</code>. PRAMAAN never shows simulated verdicts.
+            <b>Backend not connected.</b> Build with <code className="font-mono">VITE_API_URL=https://…execute-api.ap-south-1.amazonaws.com</code> or open this page with <code className="font-mono">?api=&lt;url&gt;</code>. PRAMAAN never shows simulated verdicts.
           </div>
         )}
 

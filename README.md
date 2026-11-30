@@ -7,13 +7,15 @@ A deterministic document-readiness compiler for Indian scholarship portals. PRAM
 
 ## Deploy (2 steps)
 
-1. Deploy the backend (needs AWS credentials, `ap-south-1`):
+1. Deploy the backend from **AWS CloudShell** (already signed in, region `ap-south-1`; no local keys needed). After cloning or uploading this repo there:
 
    ```bash
-   python3 deploy_backend.py --smoke
+   python3 -m pip install --user pillow && python3 deploy_backend.py --smoke
    ```
 
-2. In the Amplify Console, connect this GitHub repo and branch and set the environment variable `VITE_API_BASE_URL=<url printed in step 1>`. Then deploy.
+   Full CloudShell steps are in `BUILD_SUMMARY.md` §7.
+
+2. In the Amplify Console, connect this GitHub repo and branch and set the environment variable `VITE_API_URL=<url printed in step 1>`. Then deploy.
 
 ## Develop
 
@@ -29,7 +31,7 @@ Run the backend tests:
 cd backend && python3 -m pytest -q tests
 ```
 
-Start the real handler locally against real AWS (uses your AWS credentials):
+Start the real handler locally against real AWS (only if you have local AWS credentials):
 
 ```bash
 python3 backend/local_server.py
@@ -44,7 +46,7 @@ PRAMAAN_EXTRACTOR=fixture PRAMAAN_DISABLE_DDB=1 python3 backend/local_server.py
 Start the frontend against the local server:
 
 ```bash
-VITE_API_BASE_URL=http://localhost:8787 npm run dev
+VITE_API_URL=http://localhost:8787 npm run dev
 ```
 
 Regenerate the synthetic sample dossiers:

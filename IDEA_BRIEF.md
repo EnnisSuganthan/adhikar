@@ -67,7 +67,7 @@ Scheme rules are **versioned in DynamoDB**, so a revised income ceiling can be p
 
 ## 6. Built on AWS (Free Plan, ap-south-1)
 
-AWS Amplify (React/Vite) → Amazon API Gateway (HTTP API) → AWS Lambda (Python 3.12) → Amazon Bedrock Nova Lite (Converse API, temperature 0) · Amazon DynamoDB · Amazon Translate · Amazon Polly.
+AWS Amplify (React/Vite) → Amazon API Gateway (HTTP API) → AWS Lambda (Python 3.12) → Amazon Bedrock Nova Lite `amazon.nova-lite-v1:0` (Converse API, temperature 0) · Amazon DynamoDB · Amazon Translate · Amazon Polly.
 It uses **no Textract, Transcribe or Comprehend**, staying within the Free Plan's allowed services.
 
 ## 7. Roadmap

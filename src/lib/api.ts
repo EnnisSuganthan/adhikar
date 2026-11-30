@@ -1,6 +1,6 @@
 import type { AuditResponse, DocKey, PreparedDoc, Scheme, Telemetry, VoiceResponse } from "./types";
 
-// Set at build time (Amplify env var VITE_API_BASE_URL), or at runtime via ?api=<url> for judges' laptops.
+// Set at build time (Amplify env var VITE_API_URL), or at runtime via ?api=<url> for judges' laptops.
 function resolveBase(): string {
   const fromQuery = new URLSearchParams(window.location.search).get("api");
   if (fromQuery) {
@@ -9,7 +9,7 @@ function resolveBase(): string {
   }
   let stored: string | null = null;
   try { stored = localStorage.getItem("pramaan.api"); } catch { /* storage blocked */ }
-  return (import.meta.env.VITE_API_BASE_URL as string | undefined) || stored || "";
+  return import.meta.env.VITE_API_URL || import.meta.env.VITE_API_BASE_URL || stored || "";
 }
 
 export const API_BASE = resolveBase().replace(/\/+$/, "");
@@ -20,7 +20,7 @@ export class ApiError extends Error {
 }
 
 async function call<T>(path: string, init?: RequestInit, timeoutMs = 60000): Promise<T> {
-  if (!apiConfigured) throw new ApiError("API endpoint not configured (VITE_API_BASE_URL)", 0);
+  if (!apiConfigured) throw new ApiError("API endpoint not configured (VITE_API_URL)", 0);
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {

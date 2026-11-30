@@ -20,14 +20,15 @@ from datetime import date
 
 DOC_TYPES = ("aadhaar", "marksheet_10th", "income_caste_cert", "bank_passbook")
 
-# Nova Lite is served in ap-south-1 through the APAC cross-region inference
-# profile. We try the configured id first, then the alternatives, so the
-# extractor survives a region/profile mismatch without a redeploy.
-MODEL_CANDIDATES = [m for m in [
+# Primary model: amazon.nova-lite-v1:0. If the region rejects on-demand calls
+# to the base model id (ap-south-1 may require the APAC cross-region inference
+# profile), the extractor retries with the profile id and remembers whichever
+# works for the warm container. No redeploy needed either way.
+MODEL_CANDIDATES = list(dict.fromkeys(m for m in [
     os.environ.get("BEDROCK_MODEL_ID"),
-    "apac.amazon.nova-lite-v1:0",
     "amazon.nova-lite-v1:0",
-] if m]
+    "apac.amazon.nova-lite-v1:0",
+] if m))
 
 _SYSTEM = (
     "You are a meticulous document field transcriber for Indian scholarship paperwork. "

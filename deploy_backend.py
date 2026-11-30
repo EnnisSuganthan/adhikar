@@ -26,6 +26,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 import zipfile
 
@@ -40,7 +41,7 @@ TABLE = "PramaanData"
 ROLE = "pramaan-lambda-role"
 FN = "pramaan-api"
 API = "pramaan-http-api"
-MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "apac.amazon.nova-lite-v1:0")
+MODEL_ID = os.environ.get("BEDROCK_MODEL_ID", "amazon.nova-lite-v1:0")
 OUT_FILE = os.path.join(ROOT, "pramaan-api.json")
 
 session = boto3.session.Session(region_name=REGION)
@@ -177,7 +178,10 @@ def ensure_api(fn_arn: str, account: str) -> str:
 # --------------------------------------------------------------------------- #
 def smoke(url: str):
     """Live end-to-end check: PIL-mask the sample Aadhaar exactly like the browser, then POST /audit."""
-    from PIL import Image, ImageDraw
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        sys.exit("Smoke test needs Pillow:  python3 -m pip install --user pillow   (then re-run with --smoke-only)")
     log(f"Smoke test against {url}")
     print("  /health ->", urllib.request.urlopen(url + "/health", timeout=15).read().decode()[:160])
     manifest = json.load(open(os.path.join(ROOT, "public", "samples", "manifest.json")))
@@ -228,7 +232,7 @@ def main():
     fn_arn = ensure_lambda(role, build_zip())
     url = ensure_api(fn_arn, account)
     json.dump({"api_url": url, "region": REGION, "function": FN, "table": TABLE}, open(OUT_FILE, "w"), indent=2)
-    print(f"\n\033[1;32m✓ PRAMAAN API live:\033[0m {url}\n  Set Amplify env var  VITE_API_BASE_URL={url}\n")
+    print(f"\n\033[1;32m✓ PRAMAAN API live:\033[0m {url}\n  Set Amplify env var  VITE_API_URL={url}\n")
     if args.smoke:
         time.sleep(3)
         smoke(url)

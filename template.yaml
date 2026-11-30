@@ -7,7 +7,7 @@ Description: >
 Parameters:
   BedrockModelId:
     Type: String
-    Default: apac.amazon.nova-lite-v1:0
+    Default: amazon.nova-lite-v1:0
 
 Resources:
   PramaanData:
@@ -66,5 +66,5 @@ Resources:
 
 Outputs:
   ApiUrl:
-    Description: Set as Amplify env var VITE_API_BASE_URL
+    Description: Set as Amplify env var VITE_API_URL
     Value: !Sub https://${PramaanApi}.execute-api.${AWS::Region}.amazonaws.com

@@ -27,7 +27,7 @@ export function Header({ health, telemetry }: { health: Health; telemetry: Telem
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="badge border border-line bg-white text-ink" title={apiConfigured ? API_BASE : "Set VITE_API_BASE_URL"}>
+          <span className="badge border border-line bg-white text-ink" title={apiConfigured ? API_BASE : "Set VITE_API_URL"}>
             <span className={`h-2 w-2 rounded-full ${dot} ${health.state === "up" ? "pulse-dot" : ""}`} />
             {healthText}
           </span>
